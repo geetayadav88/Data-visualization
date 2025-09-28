@@ -1,0 +1,87 @@
+---
+title: "Data Visualization_CW1"
+author: "Geeta Yadav"
+date: '2022-04-26'
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+# Introduction
+ 
+Coronavirus (Covid-19) disease outbreak first declared in China in year 2019 and in 2020 WHO (World Health Organization) declared it a Pandemic. It effected millions of people worldwide and cause millions of deaths. Since this pandemic originated our scientists started researched and discovered the numbers of Covid-19 vaccines. All countries become responsible for the distribution of vaccine and get people vaccinated as soon as possible.
+
+To maintain the record of the vaccination doses and the number of people vaccinated country wise United Nation started storing the data. In this report going to visualize Covid-19 vaccinations data collected from country by country. 
+
+### Background
+
+The Global COVID-19 vaccination data is produced by the Our World in Data. This data contains of 218 countries record. The data is available in the CSV form and this data is based on various public sources.
+
+This data set includes both international countries and Sub-Countries such as  
+
+### Data Variables
+
+
+
+### Research questions
+
+Ques.1. 
+Ques.2.
+Ques.3.
+Ques.4.
+
+## Data Analysis 
+
+
+```{r}
+
+# Uploading useful libraries for the data visualization
+
+library(ggplot2)
+library(tidyr)
+library(tidyverse)
+library(ggridges)
+
+```
+
+```{r}
+
+# Importing Vaccination dataset in csv form
+
+vaccinations <- read.csv("vaccinations.csv")
+
+```
+
+```{r}
+summary(vaccinations)
+
+```
+
+
+```{r}
+# get the dimensions (rows and columns) of the Vaccinations data.
+
+dim(vaccinations)
+
+```
+```{r}
+# import data as a tibble
+vaccinations <- readr::read_csv("vaccinations.csv")
+class(vaccinations)
+
+```
+
+
+
+
+
+
+
+
+

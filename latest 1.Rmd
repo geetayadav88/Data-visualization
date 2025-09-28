@@ -1,0 +1,510 @@
+---
+title: "Data Visualization_CW1"
+author: "Geeta Yadav"
+date: '2022-04-23'
+output:
+  html_document:
+    df_print: paged
+---
+
+
+```{r}
+library(lubridate)
+
+library(ggridges)
+library(units)
+library(ggplot2)
+library(tidyr)
+library(tidyverse)
+library(scales)
+```
+
+
+
+```{r}
+
+library(units)
+library(ggplot2)
+library(tidyr)
+library(tidyverse)
+library(scales)
+
+```
+
+```{r}
+vaccinations <- read.csv("vaccinations.csv")
+
+summary(vaccinations)
+```
+
+```{r}
+dim(vaccinations)
+```
+## listing of 1st 10 lines
+
+```{r}
+# import data as a tibble
+vaccinations <- readr::read_csv("vaccinations.csv")
+class(vaccinations)
+
+```
+
+## 
+
+```{r}
+head(vaccinations,n =20)
+```
+## Clean Data
+## extracting m
+
+```{r}
+vaccinations $ date <- As.date(vaccinations $ date)
+
+vaccinations$date
+
+```
+
+```{r}
+x_formatted <- as.Date(vaccinations$date, format = "%d-%m-%Y")
+
+class(x_formatted)
+
+x_month <- format(x_formatted, "%m")
+
+x_month
+
+```
+
+
+
+```{r}
+ 
+vaccinations %>%
+  mutate(
+    Date = dmy(date),
+    Month = format_ISO8601(Date, precision = "ym")
+  )
+```
+
+
+```{r}
+
+vaccinations <- vaccinations %>%
+  dplyr::mutate(year =as.factor(lubridate::year(date)), 
+                month = as.factor(lubridate::month(date)), 
+                day = as.factor(lubridate::day(date)))
+
+
+  
+```
+
+```{r}
+
+vaccinations$monthabb <- month.abb[vaccinations$month]
+
+vaccinations
+
+```
+
+```{r}
+
+ppl_vacc = vaccinations %>% filter(location == "India" | location == "China" ) 
+
+ppl_vacc1 = ppl_vacc %>% filter(month == 6) 
+
+ppl_vacc1 %>% select(monthabb,people_fully_vaccinated)
+
+
+
+```
+
+```{r}
+
+ggplot(vaccinations, aes(x = monthabb)) +
+geom_density(adjust = 2) +
+labs(
+x = "Month",
+y = "Density",
+title = "Total people vaccinated"
+)
+
+```
+
+
+```{r}
+ggplot(vaccinations, aes(x = monthabb, y = total_vaccinations)) +
+geom_hex()
+
+```
+
+
+```{r}
+ggplot(vaccinations, aes(x=people_fully_vaccinated, y= total_vaccinations)) +
+  
+  geom_smooth()
+
+```
+
+
+```{r}
+ggplot(vaccinations, aes(x=people_fully_vaccinated, y= total_vaccinations)) +
+  
+  geom_smooth()
+
+```
+
+
+
+```{r}
+# create variable and put the filter on selected columns
+# use group by command to group the columns
+# summarize the column figure with round function
+
+dly_vacc = vaccinations %>% filter(!is.na(daily_vaccinations) ) %>%
+group_by (monthabb) %>%
+summarise(Avgdly_vacc = round(median(daily_vaccinations),0)) %>%
+arrange(desc(Avgdly_vacc))
+
+dly_vacc
+```
+
+```{r}
+
+ggplot(ppl_fullyvacc_n, aes(x = location, y = Avgppl_fullyvacc)) +
+scale_y_continuous(label = unit_format(unit = "M", scale = 1e-6, sep=""))+
+theme (axis.text.x = element_text(angle = 90))+
+geom_point()
+
+```
+
+
+
+``````{r}
+
+ggplot(vaccinations, aes(x=total_vaccinations)) + 
+  geom_density(aes(color= total_vaccinations))
+
+```
+
+
+
+
+
+
+```{r}
+
+df <- vaccinations %>% filter(!is.na(total_vaccinations & date))%>%
+  group_by(monthabb) %>%
+  summarize (Avg_total_vaccinations =round(mean(total_vaccinations),0))%>%
+               arrange(desc(Avg_total_vaccinations))
+df
+             
+```
+
+```{r}
+
+ggplot(df, aes(x = monthabb, y = Avg_total_vaccinations,group=1)) +
+geom_line()
+```
+
+
+
+```{r}
+
+ggplot(ppl_fullyvacc_n, aes(x = Avgppl_fullyvacc, y = location)) +
+scale_y_continuous(label = scales::unit_format(unit = "M", scale = 1e-6, sep=""))+
+theme (axis.text.x = element_text(angle = 90))+
+geom_point(size=2)+ 
+geom_line(aes(x = location, y = Avgppl_fullyvacc))
+coord_flip()
+
+```
+
+```
+
+## new
+
+```{r}
+tol_boost = vaccinations %>% filter(location %in% c( 'China', 'United States'), date()  ) %>%
+group_by(location) %>%
+summarise(AvgvaccPercntry = round(median(total_vaccinations),0)) %>%
+arrange(desc(AvgvaccPercntry))
+)
+
+```
+
+## quest-1 
+
+
+```{r}
+
+loc_vacc-data = vaccinations %>% filter(!is.na(total_vaccinations) & !is.na(people_vaccinated) & location!=0 & location %in% c('World', 'Asia','India', 'China', 'United States', 'Europe')) %>%
+group_by(location) %>%
+summarise(AvgvaccPercntry = round(median(total_vaccinations),0),
+          Avg_people_vaccinated = round(median(people_vaccinated),0) ) %>%
+arrange(desc(AvgvaccPercntry))
+
+```
+
+
+```{r}
+
+```
+
+
+
+
+
+```{r}
+tot_vacc
+
+```
+
+##Q-1 graph
+
+
+```{r}
+
+ggplot(tot_vacc, aes(x = location , y = AvgvaccPercntry, fill = location)) +
+scale_y_continuous (label = unit_format(unit = "B", scale = 1e-6, sep=""))+
+geom_bar(stat= 'identity')
+ 
+```
+# boxplot
+
+```{r}
+
+ggplot(tot_vacc, aes(location , AvgvaccPercntry, fill = location)) +
+scale_y_continuous(label = unit_format(unit = "B", scale = 1e-6, sep=""))+
+geom_point(aes(color=location), fill=NA)
+ 
+```
+
+OR ques-1
+
+```{r}
+
+tot_vacc = vaccinations %>% filter(!is.na(total_vaccinations) & location!=0 ) %>%
+group_by(location) %>%
+summarise(AvgvaccPercntry = round(median(total_vaccinations),0)) %>%
+arrange(desc(AvgvaccPercntry))
+
+```
+
+```{r}
+tot_vacc_n <- head(tot_vacc,n =10)
+tot_vacc_n
+```
+
+## MAP
+
+
+
+### Q-2 Top 10 locations in the world where the minimum number of people vaccinated? 
+
+
+```{r}
+
+ppl_vacc = vaccinations %>% filter(!is.na(people_vaccinated) & location!=0 ) %>%
+group_by(location) %>%
+summarise(AvgPplvaccpercntry = round(median(people_vaccinated),0)) %>%
+arrange((AvgPplvaccpercntry))
+ppl_vacc
+
+```
+arrange(desc(AvgPplvaccpercntry))
+
+#ppl_vacc = vaccinations %>% filter(!is.na(people_vaccinated) & location!=0) %>%
+#group_by(location) %>%
+#summarise(Avgpplperloc = round(median(people_vaccinated),0)) %>%
+#arrange((location)) 
+
+```
+
+```{r}
+ppl_vacc_n <- head(ppl_vacc,n =10)
+ppl_vacc_n
+
+```
+
+##Q-2 graph
+
+```{r}
+ggplot(ppl_vacc_n, aes(x= location, y= AvgPplvaccpercntry, col = location)) + 
+  geom_point(size=6,alpha = 0.7) + 
+  geom_segment(aes(x= location, 
+                   xend=location, 
+                   y=0, 
+                   yend= AvgPplvaccpercntry)) + 
+  labs(title="Lollipop Chart", 
+       subtitle="location Vs Average numbr of vaccinated people") + 
+  theme(axis.text.x = element_text(angle=65, vjust=0.6))
+
+```
+  
+
+
+```{r}
+
+ggplot(tot_vacc, aes(x = location , y = AvgvaccPercntry, fill = location)) +
+scale_y_continuous(label = unit_format(unit = "B", scale = 1e-6, sep=""))+
+geom_bar(stat= 'identity')
+ 
+```
+
+## quest-3
+
+Top 10 locations of the fully vaccinated people.
+
+```{r}
+
+ppl_fullyvacc = vaccinations %>% filter(!is.na(people_fully_vaccinated) & location!=0 ) %>%
+group_by (location) %>%
+summarise(Avgppl_fullyvacc = round(median(people_fully_vaccinated),0)) %>%
+arrange(desc(Avgppl_fullyvacc))
+ppl_fullyvacc
+
+```
+
+## Result
+
+```{r}
+ppl_fullyvacc_n <- head (ppl_fullyvacc, n =30)
+ppl_fullyvacc_n
+
+```
+
+##Q-3 Scatter Graph
+
+```{r}
+
+ggplot(ppl_fullyvacc_n, aes(x = location, y = Avgppl_fullyvacc)) +
+scale_y_continuous(label = unit_format(unit = "M", scale = 1e-6, sep=""))+
+theme (axis.text.x = element_text(angle = 90))+
+geom_point()
+
+```
+
+
+##Q-3 line Graph
+
+
+``` {r}
+
+ggplot(ppl_fullyvacc_n, aes(x = location , y = Avgppl_fullyvacc)) +
+geom_point() +
+geom_line() +
+scale_y_continuous (label = unit_format(unit = "B", scale = 1e-6, sep= ""))
+ 
+```
+
+## Ques-4: world
+
+
+##```{r}
+world_vacc = vaccinations %>% filter(!is.na(people_fully_vaccinated) & location=='World' ) %>%
+group_by (location) %>%
+summarise(Avg_pplvacc = round(median(people_fully_vaccinated),0),
+          AvgBooster = round(mean(total_boosters),0),
+          Avgdlyvacc = round(median(daily_vaccinations),0), 
+          Avgttlvacc = round(median(total_vaccinations),0)) %>%
+arrange(desc(Avg_pplvacc))
+
+##world_vacc
+```
+
+##```{r}
+
+##world_vacc
+
+```
+
+```{r}
+ppl_vacc_n <- head(ppl_vacc,n =10)
+ppl_vacc_n
+
+```
+
+Q-5 Booster vaccination as per the High, low, lower middle and upper middel income locations.
+
+```{r}
+
+ttl_boosters = vaccinations %>% filter(!is.na(total_boosters) & iso_code!=0) %>%
+group_by(iso_code) %>%
+summarise(Avgboosterperloc = round(median(total_boosters),0)) %>%
+arrange()((iso_code)) 
+
+```
+
+## Final query
+
+```{r}
+
+ttl_boosters  = vaccinations %>% filter(!is.na(total_boosters) & iso_code!=0 ) %>%
+group_by(iso_code) %>%
+summarise(Avgboosterperloc = round(median(total_boosters),0)) %>%
+arrange(desc(Avgboosterperloc))
+ttl_boosters
+
+```
+
+## Result
+```{r}
+ttl_boosters_n <- head(ttl_boosters,n =20)
+ttl_boosters_n
+
+```
+
+## Graph
+
+```{r}
+options(repr.plot.width=8, repr.plot.height=3)
+ggplot (ttl_boosters_n, aes(x = Avgboosterperloc, y = iso_code )) +
+scale_x_continuous (label = unit_format(unit = "B", scale = 1e-6, sep= ""))+
+         geom_bar(stat = "identity") 
+         coord_flip() + scale_y_continuous(name="Average Booster (In Billions)") +
+  scale_x_discrete(name="ISO Codes") +
+theme(axis.text.x = element_text(face="bold", color="green",
+                           size=8, angle=0),
+          axis.text.y = element_text(face="bold", color="green",
+                           size=8, angle=0))
+
+```
+
+
+Result :-
+```{r}
+ttl_boosters
+
+```
+
+
+```{r}
+
+dly_vacc = vaccinations %>% filter(!is.na(daily_vaccinations) & location!=0) %>%
+group_by(location) %>%
+summarise(Avgdly_vaccperloc = round(median(daily_vaccinations),0)) %>%
+arrange((location)) 
+
+```
+```{r}
+dly_vacc
+
+```
+
+```{r}
+
+World_Vacc = world %>% filter(!is.na(total_vaccinations) & location!=0 & location %in% c('World','Asia')) %>%
+group_by(location) %>%
+summarise(AvgvaccPercntry = round(median(total_vaccinations),0)) %>%
+arrange(desc(AvgvaccPercntry))
+
+```
+
+
+
+
+
+
+
+

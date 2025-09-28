@@ -1,0 +1,160 @@
+---
+title: "Coursework1_Template"
+author: "Zoë Tieges"
+date: "23/03/2022"
+output:
+  word_document:
+    toc: yes # toc = table of contents
+    toc_depth: 2 # refers to the number of "levels" of headings shown
+  pdf_document:
+    toc: yes
+    toc_depth: 2
+    fig_width: 7
+    fig_height: 6
+    fig_caption: yes
+bibliography: Bibliography.bibtex
+
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(fig.align = 'center', echo = TRUE)
+```
+
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure}
+plot(pressure)
+```
+
+
+
+## Figure captions
+
+For the easiest way to add a figure caption, see the example below:
+
+```{r, fig.cap=c("Figure 1. This is a figure title"), fig.align='center', echo=FALSE}
+plot(1:10)
+```
+
+
+
+## Tables
+
+It is also possible to add tables. A simple table can be created as follows:
+
+```{r echo =  FALSE, results = 'asis'}
+ library(knitr)
+kable(mtcars[1:5, ], caption = "A knitr kable.")
+```
+
+
+
+## Lists
+
+A bulleted list item begins with a bullet (*, +, or -). Here is a simple example:
+
+* one
+* two
+* three
+
+We can also make a nested list:
+
+
+* fruits
+  + apples
+    - macintosh
+    - red delicious
+  + pears
+  + peaches
+* vegetables
+  + broccoli
+  + chard
+  
+
+And here's how to make an ordered/numbered list:
+
+1.  one
+2.  two
+3.  three
+
+
+## Formatting text
+
+Text can be formatted as follows:
+
+_Italic_ or *Italic*
+__Bold__ or **Bold**
+
+
+**Please note that you are expected to generate a report using R Markdown. However, it is fine to make some changes to the formatting of the text in the report (for example, font type and size, tabs etc.) after knitting the document. To do this, knit the document as a Word file, customise/format the text, and then save the file as a pdf document**
+
+
+## Common issues with knitr
+
+When you Knit your R Markdown (RMD) file, know that R Studio will start from a clean slate (a fresh R environment). Students often run into a common problem. As you are developing solutions you might create a subset and save it as a new object:
+
+dat.treated <- dat[ dat$study.group == "treatment" , ]
+
+But you do this in the console (the bottom window) and not in a chunk in your RMD file.
+
+Your RMD chunks work interactively because when you are running them in real time they use your current     environment. But when you try to knit your file, R will tell you it can’t find a specific object            (dat.treated in this example).
+
+This is because you never added the code to create the new object in a chunk. It only exists in your        current local environment.
+
+A related problem occurs if you paste the commands to load data for the lab into the console directly. You will run into similar problems with knitting.
+
+If you get an error that an object can’t be located, check to see if you have included the R code to        create the object (load or alter datasets usually) in a chunk.
+
+You need to load all libraries required for analysis inside a chunk. Otherwise you will run into the same problem as above. When you knit you will get an error message that R cannot find specific functions. It is because they live in a package that you loaded locally, but never added to your script.
+
+
+
+## Sections in your report
+
+Below is a list of suggested section headings for your report. This is just a guide and you are welcome to add/change these sections:
+
++ Project Summary (aim for between 100 and 250 words)
++ Background (or Introduction). This should include the research questions, or research objectives.
++ Methods
++ Results (or Findings)
++ Discussion (or Conclusions)
++ References
+
+Don't forget a title!
+
+
+
+## Citations and References
+
+We can use Endnote libraries into our R Markdown document. For mor information, see [TheMillerLab](https://www.themillerlab.io/post/reference_management_in_rmarkdown/)
+
+To inset your reference use this notation: [@RN74].
+
+
+
+## Further information
+
++ [R Markdown CheatSheet](https://www.rstudio.com/wp-content/uploads/2015/02/rmarkdown-cheatsheet.pdf)
++ [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/)
++ [Using R Markdown for Class Reports](https://www.stat.cmu.edu/~cshalizi/rmarkdown/)
+
+
+### Bibliography
+
+
